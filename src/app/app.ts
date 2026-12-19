@@ -1,12 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Search } from './search/search';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Search],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('github-repo-explorer');
-}
+export class App {}

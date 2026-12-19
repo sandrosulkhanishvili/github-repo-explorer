@@ -1,3 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@theme {
+  --color-page: #0f1318;
+  --color-input: #0b0e12;
+  --color-surface: #161b22;
+  --color-surface-top: #1a2029;
+  --color-line: #2a313b;
+  --color-line-strong: #3a4350;
+  --color-ink: #e6eaf0;
+  --color-ink-soft: #c3cad4;
+  --color-muted: #9aa4b2;
+  --color-placeholder: #7d8796;
+  --color-disabled: #6b7584;
+  --color-accent: #4c8dff;
+  --color-warn: #f0b44c;
+  --color-danger: #ff7b72;
+  --color-skeleton: #242b35;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Sora', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-ink);
+  background:
+    radial-gradient(1100px 420px at 50% -120px, rgb(76 141 255 / 0.2), transparent 70%),
+    radial-gradient(700px 300px at 85% 0, rgb(163 113 247 / 0.12), transparent 70%),
+    var(--color-page);
+}
