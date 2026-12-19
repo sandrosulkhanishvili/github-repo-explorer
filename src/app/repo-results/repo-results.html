@@ -1,0 +1,25 @@
+<div class="flex justify-between my-4 items-center gap-2 flex-wrap">
+  <p>{{ totalCount() | number }} repositories</p>
+
+  <div class="flex gap-2 items-center">
+    <label for="sortOptions" class="text-xs text-muted">Sort by</label>
+    <select
+      (change)="onSortSelect($event)"
+      name="sortOptions"
+      id="sortOptions"
+      class="h-9 px-3 rounded-lg border border-line bg-surface text-sm focus:border-accent focus:ring-4 focus:outline-hidden focus:ring-accent/18"
+    >
+      @for (sortOption of sortOptionsList; track sortOption.value) {
+        <option [value]="sortOption.value">
+          {{ sortOption.name }}
+        </option>
+      }
+    </select>
+  </div>
+</div>
+
+<ul class="flex flex-col gap-3">
+  @for (searchResult of searchResults(); track searchResult.id) {
+    <li appRepoCard [repo]="searchResult"></li>
+  }
+</ul>

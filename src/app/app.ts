@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Search } from './search/search';
+import { Results } from './repo-results/repo-results';
 
 @Component({
-  imports: [Search],
+  imports: [Search, Results],
   selector: 'app-root',
   templateUrl: './app.html',
 })

@@ -1,0 +1,27 @@
+<img width="40" height="40" [src]="repo().avatarUrl" alt="" class="size-10 shrink-0 rounded-full" />
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+  <a
+    class="text-base font-normal leading-snug text-muted wrap-anywhere hover:underline"
+    [href]="repo().htmlUrl"
+    appOpenLink
+  >
+    {{ repo().owner }} /
+    <span class="font-semibold text-ink hover:text-accent"> {{ repo().name }} </span>
+  </a>
+  @if (repo().description) {
+    <p class="text-sm leading-normal text-ink-soft">{{ repo().description }}</p>
+  }
+  <div class="flex flex-wrap gap-4 items-center mt-1 text-xs text-muted">
+    <p class="flex gap-2 items-center">
+      <span aria-hidden="true" class="size-2 bg-muted block rounded-full"></span>
+      {{ repo().language ?? 'Unknown' }}
+    </p>
+    <p class="flex gap-2 items-center">
+      <span aria-hidden="true" class="material-symbols-outlined text-[16px]! text-muted">
+        star
+      </span>
+      {{ repo().stars | starsFormatter }}
+    </p>
+    <p>Updated {{ repo().updatedAt | date }}</p>
+  </div>
+</div>
