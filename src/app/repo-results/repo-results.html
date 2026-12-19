@@ -23,3 +23,15 @@
     <li appRepoCard [repo]="searchResult"></li>
   }
 </ul>
+
+<div class="flex flex-col items-center gap-2 mt-6 mb-16">
+  <button
+    class="h-11 px-6 rounded-xl text-base font-medium bg-surface border border-line-strong cursor-pointer hover:bg-surface-top disabled:text-disabled disabled:bg-transparent disabled:border-line disabled:cursor-not-allowed"
+    [disabled]="!canLoadMore()"
+    (click)="onLoadMore()"
+    type="button"
+  >
+    Load more
+  </button>
+  <p class="text-xs text-muted">Showing {{ shownCount() }} of {{ totalCount() | number }}</p>
+</div>

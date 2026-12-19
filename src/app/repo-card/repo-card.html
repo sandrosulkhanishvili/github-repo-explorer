@@ -1,12 +1,12 @@
 <img width="40" height="40" [src]="repo().avatarUrl" alt="" class="size-10 shrink-0 rounded-full" />
 <div class="flex-1 min-w-0 flex flex-col gap-2">
   <a
-    class="text-base font-normal leading-snug text-muted wrap-anywhere hover:underline"
+    class="group text-base font-normal leading-snug text-muted wrap-anywhere"
     [href]="repo().htmlUrl"
     appOpenLink
   >
     {{ repo().owner }} /
-    <span class="font-semibold text-ink hover:text-accent"> {{ repo().name }} </span>
+    <span class="font-semibold text-ink group-hover:text-accent"> {{ repo().name }} </span>
   </a>
   @if (repo().description) {
     <p class="text-sm leading-normal text-ink-soft">{{ repo().description }}</p>

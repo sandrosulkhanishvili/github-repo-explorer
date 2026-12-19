@@ -7,4 +7,8 @@ import { Results } from './repo-results/repo-results';
   selector: 'app-root',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  temp() {
+    throw new Error('Method not implemented.');
+  }
+}
