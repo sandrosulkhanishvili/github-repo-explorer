@@ -12,7 +12,7 @@ import { RepoCard } from '../repo-card/repo-card';
 export class Results implements OnInit {
   private readonly MAX_RESULTS = 1000; // GitHub search returns at most 1,000 results
   DUMMY_DATA: SearchResponseRaw = DUMMY_DATA;
-  onEmit = output();
+  loadMore = output();
   searchResults = signal(toRepoItem(DUMMY_DATA.items));
   totalCount = signal(DUMMY_DATA.total_count);
   shownCount = computed(() => this.searchResults().length);
@@ -35,6 +35,6 @@ export class Results implements OnInit {
   }
 
   onLoadMore() {
-    this.onEmit.emit();
+    this.loadMore.emit();
   }
 }

@@ -9,6 +9,6 @@ import { Results } from './repo-results/repo-results';
 })
 export class App {
   temp() {
-    throw new Error('Method not implemented.');
+    console.log();
   }
 }
