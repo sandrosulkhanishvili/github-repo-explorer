@@ -1,11 +1,12 @@
-import { Component, computed, inject, output } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { ValueName } from '../models/repo.models';
 import { DecimalPipe } from '@angular/common';
 import { RepoCard } from '../repo-card/repo-card';
 import { RepoSearchService } from '../repo-search.service';
+import { LoadingState } from '../states/loading-state';
 
 @Component({
-  imports: [DecimalPipe, RepoCard],
+  imports: [DecimalPipe, RepoCard, LoadingState],
   selector: 'app-repo-results',
   templateUrl: './repo-results.html',
 })
@@ -16,6 +17,18 @@ export class Results {
   loadMore = output();
   readonly searchResults = this.repoSearchService.searchResults;
   readonly totalCount = this.repoSearchService.totalCount;
+  readonly searchStatus = this.repoSearchService.searchStatus;
+
+  fakeArray = signal(new Array(4));
+  showToolbar = signal(
+    this.searchStatus() === 'success' ||
+      this.searchStatus() === 'loading' ||
+      this.searchStatus() === 'rate-limited',
+  );
+  sortDisabled = signal(
+    this.searchStatus() === 'loading' || this.searchStatus() === 'rate-limited',
+  );
+
   shownCount = computed(() => this.searchResults().length);
   canLoadMore = computed(() => this.shownCount() < Math.min(this.totalCount(), this.MAX_RESULTS));
 

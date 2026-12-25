@@ -1,25 +1,43 @@
 import { computed, Service, signal } from '@angular/core';
-import { RepoItem, RepoRawItem } from './models/repo.models';
+import { RepoItem, RepoRawItem, SearchStatus } from './models/repo.models';
 import { DUMMY_DATA } from '../dummy_data';
 
 @Service()
 export class RepoSearchService {
   private _allResults = signal(this.toRepoItem(DUMMY_DATA.items));
   //   private _totalCount = signal(DUMMY_DATA.total_count); //!temp
-  private _query = signal('');
+  private timeoutId: ReturnType<typeof setTimeout> | undefined;
+  private _searchStatus = signal<SearchStatus>('idle');
   private sortOption = signal('');
-  readonly searchResults = computed(() =>
-    this._allResults().filter((curr) => curr.name.toLowerCase().includes(this._query())),
-  );
+  private _searchResults = signal<RepoItem[]>([]);
 
-  totalCount = computed(() => this.searchResults().length); //this._totalCount.asReadonly(); //!will change once hhtp is connected
+  searchResults = this._searchResults.asReadonly();
+  searchStatus = this._searchStatus.asReadonly();
+  totalCount = computed(() => this._searchResults().length); //this._totalCount.asReadonly(); //!will change once hhtp is connected
 
   setSort(sortOption: string) {
     this.sortOption.set(sortOption);
   }
 
   setQuery(searchInput: string) {
-    this._query.set(searchInput.toLowerCase().trim());
+    const query = searchInput.toLowerCase().trim();
+    clearTimeout(this.timeoutId);
+    if (query === '') {
+      this._searchStatus.set('idle');
+      this._searchResults.set([]);
+      return;
+    }
+    this._searchStatus.set('loading');
+    this.timeoutId = setTimeout(() => {
+      this._searchResults.set(
+        this._allResults().filter((curr) => curr.name.toLowerCase().includes(query)),
+      );
+      if (this._searchResults().length === 0) {
+        this._searchStatus.set('empty');
+      } else {
+        this._searchStatus.set('success');
+      }
+    }, 800);
   }
 
   private toRepoItem(rawData: RepoRawItem[]): RepoItem[] {

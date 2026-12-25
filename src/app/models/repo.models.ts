@@ -33,3 +33,4 @@ export interface RepoItem {
   stars: number;
   updatedAt: string;
 }
+export type SearchStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error' | 'rate-limited';
