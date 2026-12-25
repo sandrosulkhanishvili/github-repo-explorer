@@ -1,4 +1,4 @@
-<div class="mt-10 flex flex-col gap-2">
+<form class="mt-10 flex flex-col gap-2">
   <h1 class="font-display font-bold text-3xl">Find a GitHub repository</h1>
   <label for="github-search" class="text-muted"
     >Search by name, topic or keyword. Results update as you type.</label
@@ -11,10 +11,14 @@
       search
     </span>
     <input
+      [(ngModel)]="searchInput"
+      (ngModelChange)="onSearchInput()"
+      name="github-search"
+      role="search"
       placeholder="Try angular, nestjs, rxjs"
       type="search"
       id="github-search"
       class="h-13 pl-12 pr-4 rounded-xl bg-input placeholder:text-placeholder border-[1.5px] border-line focus:border-accent focus:ring-4 focus:outline-hidden focus:ring-accent/18 text-[17px] w-full"
     />
   </div>
-</div>
+</form>
