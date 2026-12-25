@@ -10,9 +10,11 @@ export class RepoSearchService {
   private _searchStatus = signal<SearchStatus>('idle');
   private sortOption = signal('');
   private _searchResults = signal<RepoItem[]>([]);
+  private _query = signal('');
 
   searchResults = this._searchResults.asReadonly();
   searchStatus = this._searchStatus.asReadonly();
+  query = this._query.asReadonly();
   totalCount = computed(() => this._searchResults().length); //this._totalCount.asReadonly(); //!will change once hhtp is connected
 
   setSort(sortOption: string) {
@@ -20,6 +22,7 @@ export class RepoSearchService {
   }
 
   setQuery(searchInput: string) {
+    this._query.set(searchInput.trim());
     const query = searchInput.toLowerCase().trim();
     clearTimeout(this.timeoutId);
     if (query === '') {

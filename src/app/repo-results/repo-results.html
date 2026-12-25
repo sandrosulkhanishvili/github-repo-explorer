@@ -1,57 +1,103 @@
-<div class="flex justify-between my-4 items-center gap-2 flex-wrap">
-  @if (searchStatus() === 'loading') {
-    <div class="flex gap-2 items-center">
-      <div class="size-4 border-2 border-line border-r-accent rounded-full animate-spin"></div>
-      <p class="text-base font-medium" role="status">Searching GitHub</p>
+@if (searchStatus() === 'rate-limited') {
+  <div
+    role="status"
+    class="flex gap-4 items-start p-4 mt-4 rounded-xl border border-warn/45 bg-linear-to-r from-warn/16 to-warn/6"
+  >
+    <span class="material-symbols-outlined text-warn text-2xl" aria-hidden="true">schedule</span>
+
+    <div class="flex-1 flex flex-col gap-3">
+      <p class="text-base leading-normal">
+        <strong class="font-semibold">Too many requests.</strong>
+        GitHub allows 10 searches a minute without login. Try again in
+        <strong class="font-semibold text-warn">42 seconds</strong>.
+      </p>
+
+      <div class="h-1 rounded-full bg-warn/18" aria-hidden="true">
+        <div class="h-1 rounded-full bg-warn" [style.width.%]="30"></div>
+      </div>
     </div>
-  } @else {
-    <p>{{ totalCount() | number }} repositories</p>
-  }
-  <div class="flex gap-2 items-center">
-    <label [class.opacity-50]="sortDisabled()" for="sortOptions" class="text-xs text-muted"
-      >Sort by</label
-    >
-    <select
-      (change)="onSortSelect($event)"
-      [disabled]="sortDisabled()"
-      name="sortOptions"
-      id="sortOptions"
-      class="h-9 px-3 rounded-lg border border-line bg-surface text-sm focus:border-accent focus:ring-4 focus:outline-hidden focus:ring-accent/18 disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      @for (sortOption of sortOptionsList; track sortOption.value) {
-        <option [value]="sortOption.value">
-          {{ sortOption.name }}
-        </option>
-      }
-    </select>
   </div>
-</div>
+}
+
+@if (showToolbar()) {
+  <div class="flex justify-between my-4 items-center gap-2 flex-wrap">
+    @if (searchStatus() === 'loading') {
+      <div class="flex gap-2 items-center">
+        <div class="size-4 border-2 border-line border-r-accent rounded-full animate-spin"></div>
+        <p class="text-base font-medium" role="status">Searching GitHub</p>
+      </div>
+    } @else if (searchStatus() === 'rate-limited') {
+      <p>Last results: {{ totalCount() | number }} repositories</p>
+    } @else {
+      <p>{{ totalCount() | number }} repositories</p>
+    }
+    <div class="flex gap-2 items-center">
+      <label [class.opacity-50]="sortDisabled()" for="sortOptions" class="text-xs text-muted"
+        >Sort by</label
+      >
+      <select
+        (change)="onSortSelect($event)"
+        [disabled]="sortDisabled()"
+        name="sortOptions"
+        id="sortOptions"
+        class="h-9 px-3 rounded-lg border border-line bg-surface text-sm focus:border-accent focus:ring-4 focus:outline-hidden focus:ring-accent/18 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        @for (sortOption of sortOptionsList; track sortOption.value) {
+          <option [value]="sortOption.value">
+            {{ sortOption.name }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+}
+
+@if (showList()) {
+  <ul class="flex flex-col gap-3" [class.opacity-55]="searchStatus() === 'rate-limited'">
+    @for (searchResult of searchResults(); track searchResult.id) {
+      <li appRepoCard [repo]="searchResult"></li>
+    }
+  </ul>
+
+  <div class="flex flex-col items-center gap-2 mt-6 mb-16">
+    <button
+      class="h-11 px-6 rounded-xl text-base font-medium bg-surface border border-line-strong cursor-pointer hover:bg-surface-top disabled:text-disabled disabled:bg-transparent disabled:border-line disabled:cursor-not-allowed"
+      [disabled]="!canLoadMore()"
+      (click)="onLoadMore()"
+      type="button"
+    >
+      Load more
+    </button>
+    @if (searchStatus() === 'rate-limited') {
+      <p class="text-xs text-muted">Available again in 42 seconds</p>
+    } @else {
+      <p class="text-xs text-muted">Showing {{ shownCount() }} of {{ totalCount() | number }}</p>
+    }
+  </div>
+}
 
 @switch (searchStatus()) {
-  @case ('success') {
-    <ul class="flex flex-col gap-3">
-      @for (searchResult of searchResults(); track searchResult.id) {
-        <li appRepoCard [repo]="searchResult"></li>
-      }
-    </ul>
-
-    <div class="flex flex-col items-center gap-2 mt-6 mb-16">
-      <button
-        class="h-11 px-6 rounded-xl text-base font-medium bg-surface border border-line-strong cursor-pointer hover:bg-surface-top disabled:text-disabled disabled:bg-transparent disabled:border-line disabled:cursor-not-allowed"
-        [disabled]="!canLoadMore()"
-        (click)="onLoadMore()"
-        type="button"
-      >
-        Load more
-      </button>
-      <p class="text-xs text-muted">Showing {{ shownCount() }} of {{ totalCount() | number }}</p>
-    </div>
-  }
   @case ('loading') {
-    <ul class="flex flex-col gap-3">
-      @for (a of fakeArray(); track $index; let i = $index) {
-        <li appLoading [index]="i"></li>
+    <ul class="flex flex-col gap-3" aria-hidden="true">
+      @for (a of fakeArray; track $index) {
+        <li appLoading [index]="$index"></li>
       }
     </ul>
+  }
+  @case ('empty') {
+    <app-state-message [stateMessage]="emptyMessage()"></app-state-message>
+  }
+  @case ('idle') {
+    <app-state-message [stateMessage]="STATE_MESSAGES.idle"></app-state-message>
+  }
+  @case ('error') {
+    <app-state-message [stateMessage]="STATE_MESSAGES.error">
+      <button
+        type="button"
+        class="h-11 px-6 rounded-lg bg-accent text-input text-base mt-3 font-semibold cursor-pointer hover:bg-accent/70 focus-visible:bg-accent/70"
+      >
+        Try again
+      </button>
+    </app-state-message>
   }
 }

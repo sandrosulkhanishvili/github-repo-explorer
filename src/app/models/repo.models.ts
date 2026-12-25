@@ -34,3 +34,9 @@ export interface RepoItem {
   updatedAt: string;
 }
 export type SearchStatus = 'idle' | 'loading' | 'success' | 'empty' | 'error' | 'rate-limited';
+
+export interface StateMessageModel {
+  icon: string;
+  title: string;
+  text: string;
+}
